@@ -1,0 +1,43 @@
+KARNA: credits
+
+Music
+
+"Dhaka" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Changes: volume levelled, silence trimmed, converted to OGG.
+
+"Jalandhar" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Changes: volume levelled, silence trimmed, converted to OGG.
+
+"Mountain Emperor" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Changes: volume levelled, silence trimmed, converted to OGG.
+
+"Naraina" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Changes: volume levelled, silence trimmed, converted to OGG.
+
+"Vadodora" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Changes: volume levelled, silence trimmed, converted to OGG.
+
+"Hidden Wonders" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Changes: volume levelled, silence trimmed, converted to OGG.
+
+Tools
+
+3D shapes generated with TripoSG (VAST-AI-Research, MIT licence).
+
+Sanskrit lettering: Tiro Devanagari Sanskrit by Tiro Typeworks (SIL Open Font License 1.1).
+
+Verses from the Bhagavad Gita. English renderings written for this game.
+
+Krishna's flute and Karna's victory theme: original music composed for this game.

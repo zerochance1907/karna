@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karna: a Mahabharata action game</title>
+<meta name="description" content="Play as Karna in the browser. Two chapters from the Mahabharata, by zerochance1907.">
+<meta property="og:title" content="Karna: a Mahabharata action game">
+<meta property="og:description" content="Play as Karna in the browser. Two chapters, bow and sword.">
+<meta property="og:image" content="https://zerochance1907.github.io/karna/cover.jpg">
+<style>
+html,body{margin:0;height:100%;background:#140d0f;color:#f1e4cc;font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#game{width:min(100vw,177.78vh);height:min(100vh,56.25vw);background:#140d0f;outline:none;display:block}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 42%,#4a2418 0,#1a1012 62%)}
+h1{font-weight:400;font-size:clamp(40px,8vw,84px);letter-spacing:.18em;margin:0 0 0 .18em;color:#e8b23e}
+p{margin:0;max-width:34em;line-height:1.55;font-size:17px}
+#bar{width:min(420px,76vw);height:6px;background:#0008;border-radius:3px;overflow:hidden}
+#fill{height:100%;width:0;background:#e8b23e;transition:width .2s}
+.dim{opacity:.72;font-size:15px}
+#full{position:fixed;right:12px;top:12px;background:#0007;color:#f1e4cc;border:1px solid #e8b23e66;border-radius:4px;padding:7px 12px;font:14px Georgia,serif;cursor:pointer;display:none;opacity:.45}
+#full:hover{opacity:1}
+a{color:#e8b23e}
+#by{position:fixed;left:14px;bottom:10px;font-size:14px;opacity:.8;z-index:3}
+#by.play{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="game" tabindex="-1"></canvas></div>
+<button id="full">Full screen</button>
+<div id="by">Made by <a href="https://github.com/zerochance1907" target="_blank" rel="noopener">zerochance1907</a> &nbsp;|&nbsp; <a href="https://github.com/zerochance1907/karna" target="_blank" rel="noopener">About this game</a></div>
+<div id="load"><h1>KARNA</h1><div id="bar"><div id="fill"></div></div><p id="msg">Loading. The first time can take a minute or two.</p>
+<p class="dim">WASD move &nbsp; Left click sword &nbsp; Hold right click bow &nbsp; Space dash &nbsp; F talk &nbsp; X skip</p></div>
+<script>
+var canvas=document.getElementById('game'),box=document.getElementById('load'),msg=document.getElementById('msg');
+document.addEventListener('contextmenu',function(e){e.preventDefault()});
+canvas.addEventListener('mousedown',function(){canvas.focus();window.focus()});
+function start(){
+  var s=document.createElement('script');s.src='Build/karna.loader.js';
+  s.onerror=function(){msg.textContent='The game files could not be loaded. Please refresh the page.'};
+  s.onload=function(){createUnityInstance(canvas,{dataUrl:'Build/karna.data.unityweb',frameworkUrl:'Build/karna.framework.js.unityweb',codeUrl:'Build/karna.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:"zerochance1907",productName:"Karna",productVersion:"1.0",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.25)},
+    function(p){document.getElementById('fill').style.width=(100*p)+'%'}).then(function(u){box.style.display='none';document.getElementById('by').className='play';canvas.focus();var f=document.getElementById('full');f.style.display='block';f.onclick=function(){u.SetFullscreen(1);canvas.focus()}}).catch(function(e){msg.textContent='The game could not start in this browser: '+e})};
+  document.body.appendChild(s)}
+if(/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)){msg.textContent='Karna needs a keyboard and a mouse. Please open this page on a computer.';document.getElementById('bar').style.display='none'}else start();
+</script>
+</body>
+</html>
